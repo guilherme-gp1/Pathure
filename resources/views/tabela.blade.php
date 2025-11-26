@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jogadores Futuristas</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-        <!-- Google Font -->
+    <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
 
     <!-- Bootstrap (optativo, usado só para utilitários) -->
@@ -475,73 +476,73 @@
         }
 
         /* Área que mantém tudo centralizado */
-.ranking-wrapper {
-    width: 90%;
-    max-width: 900px;
-    margin: 40px auto;
-    text-align: center;
-}
+        .ranking-wrapper {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+            text-align: center;
+        }
 
-/* Título com degradê futurista */
-.ranking-title {
-    font-size: 28px;
-    font-weight: 800;
-    margin-bottom: 18px;
-    background: linear-gradient(90deg, #00e5ff, #b400ff);
-    -webkit-background-clip: text;
-    color: transparent;
-}
+        /* Título com degradê futurista */
+        .ranking-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            background: linear-gradient(90deg, #00e5ff, #b400ff);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
 
-/* Tabela futurista */
-.ranking-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(6px);
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-}
+        /* Tabela futurista */
+        .ranking-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(6px);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
 
-/* Cabeçalho */
-.ranking-table thead {
-    background: rgba(255, 255, 255, 0.06);
-}
+        /* Cabeçalho */
+        .ranking-table thead {
+            background: rgba(255, 255, 255, 0.06);
+        }
 
-.ranking-table th {
-    padding: 16px;
-    font-size: 16px;
-    color: #00eaff;
-    text-transform: uppercase;
-    font-weight: 600;
-    border-bottom: 1px solid rgba(255,255,255,0.10);
-}
+        .ranking-table th {
+            padding: 16px;
+            font-size: 16px;
+            color: #00eaff;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+        }
 
-/* Linhas */
-.ranking-table td {
-    padding: 14px;
-    color: #e8edff;
-    font-size: 15px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    transition: 0.25s ease;
-}
+        /* Linhas */
+        .ranking-table td {
+            padding: 14px;
+            color: #e8edff;
+            font-size: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: 0.25s ease;
+        }
 
-/* Hover com leve brilho futurista */
-.ranking-table tbody tr:hover {
-    background: rgba(0, 234, 255, 0.06);
-    transform: scale(1.01);
-}
+        /* Hover com leve brilho futurista */
+        .ranking-table tbody tr:hover {
+            background: rgba(0, 234, 255, 0.06);
+            transform: scale(1.01);
+        }
 
-/* Última linha sem borda */
-.ranking-table tbody tr:last-child td {
-    border-bottom: none;
-}
-
+        /* Última linha sem borda */
+        .ranking-table tbody tr:last-child td {
+            border-bottom: none;
+        }
     </style>
 </head>
+
 <body>
 
-        <nav class="menu-lateral collapsed-mobile" id="sidebar" aria-label="Barra lateral de navegação">
+    <nav class="menu-lateral collapsed-mobile" id="sidebar" aria-label="Barra lateral de navegação">
         <div class="brand" role="banner">
             <div class="logo" aria-hidden="true">
                 <button class="btn-toggle" id="btnExpand" aria-expanded="false" title="Expandir menu">
@@ -577,55 +578,50 @@
     </nav>
 
     <!-- Tabela futurista minimalista -->
-<div class="ranking-wrapper">
-    <h2 class="ranking-title">Ranking dos Jogadores</h2>
+    <div class="ranking-wrapper">
+        <h2 class="ranking-title">Ranking dos Jogadores</h2>
 
-    <table class="ranking-table">
-        <thead>
-            <tr>
-                <th>Posição</th>
-                <th>Jogador</th>
-                <th>Pontuação</th>
-                <th>Vitórias</th>
-                <th>Jogos</th>
-            </tr>
-        </thead>
+        <table class="ranking-table">
+            <thead>
+                <tr>
+                    <th>Posição</th>
+                    <th>Jogador</th>
+                    <th>Pontuação</th>
+                    <th>Tempo</th>
+                    <th>Acertos</th>
+                    <th>Level</th>
+                </tr>
+            </thead>
 
-        <tbody>
-            <tr>
-                <td>1º</td>
-                <td>Player_01</td>
-                <td>980</td>
-                <td>45</td>
-                <td>60</td>
-            </tr>
-
-            <tr>
-                <td>2º</td>
-                <td>Player_02</td>
-                <td>870</td>
-                <td>40</td>
-                <td>57</td>
-            </tr>
-
-            <tr>
-                <td>3º</td>
-                <td>Player_03</td>
-                <td>830</td>
-                <td>37</td>
-                <td>55</td>
-            </tr>
-
-            <tr>
-                <td>4º</td>
-                <td>Player_04</td>
-                <td>760</td>
-                <td>30</td>
-                <td>50</td>
-            </tr>
-        </tbody>
-    </table>
-</div>
+            <tbody>
+                
+                    @foreach ($games as $index => $game)
+                    <tr>
+                        <td>
+                            {{ $index + 1 }}
+                        </td>
+                        <td>
+                            Player
+                        </td>
+                        <td>
+                            {{ $game->score }}
+                        </td>
+                        <td>
+                            {{ $game->time_seconds }}s
+                        </td>
+                        <td>
+                            {{ $game->questions }}
+                        </td>
+                        <td>
+                            {{ $game->level }}
+                        </td>
+                        <hr>
+                         </tr>
+                    @endforeach
+               
+            </tbody>
+        </table>
+    </div>
 
 
     <!-- Rodapé -->
@@ -638,7 +634,7 @@
         </div>
     </footer>
 
-        <!-- Bootstrap JS (optativo) -->
+    <!-- Bootstrap JS (optativo) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
     </script>
@@ -751,4 +747,5 @@
         });
     </script>
 </body>
+
 </html>

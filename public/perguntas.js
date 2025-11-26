@@ -1,174 +1,559 @@
-const questionBox = document.getElementById("questionBox");
+// Elementos do DOM
+const questionModal = document.getElementById("questionModal");
 const resetBtn = document.getElementById("resetBtn");
 const startBtn = document.getElementById("startBtn");
 const player = document.getElementById("player");
+const levelIndicator = document.getElementById("levelIndicator");
+const currentLevelDisplay = document.getElementById("currentLevel");
+const gameArea = document.getElementById("gameArea");
+const submitBtn = document.getElementById("submitAnswer");
+const gameOverScreen = document.getElementById("gameOverScreen");
+const restartBtn = document.getElementById("restartBtn");
+const cityBackground = document.querySelector('.city-background');
 
-// Lista de perguntas dinâmicas (10 perguntas futuristas)
-const perguntas = [
-    { 
-        ponto: 120, 
-        pergunta: "Durante um congestionamento no Setor Neo-Paulista, dois sistemas de desvio preveem rotas alternativas. A Rota A tem 62% de chance de manter o fluxo estável, enquanto a Rota B tem 45% de chance de liberar uma brecha temporal que acelera o trajeto. Qual opção oferece maior probabilidade de chegada mais rápida?",
-        op1: "Rota A — 62% fluxo estável",
-        op2: "Rota B — 45% brecha temporal",
-        respostaCerta: 1
+// Elementos de estatísticas
+const timeValue = document.getElementById("timeValue");
+const scoreValue = document.getElementById("scoreValue");
+const livesValue = document.getElementById("livesValue");
+const questionsValue = document.getElementById("questionsValue");
+const finalScore = document.getElementById("finalScore");
+const finalQuestions = document.getElementById("finalQuestions");
+
+// Elementos da pergunta
+const questionTitle = document.getElementById("questionTitle");
+const questionNumber = document.getElementById("questionNumber");
+const questionText = document.getElementById("questionText");
+const difficultyBadge = document.getElementById("difficultyBadge");
+const option1 = document.getElementById("option1");
+const option2 = document.getElementById("option2");
+const option3 = document.getElementById("option3");
+const option4 = document.getElementById("option4");
+
+// Variáveis do jogo
+let intervalo = null;
+let perguntaAtiva = false;
+let gameRunning = false;
+let selectedOption = null;
+let raceTime = 0;
+let timerInterval;
+let score = 0;
+let lives = 3;
+let questionsAnswered = 0;
+let playerSpeed = 2;
+let boostActive = false;
+let boostTime = 0;
+let nivelAtual = 1;
+let distanciaPercorrida = 0;
+let tempoUltimaPergunta = 0;
+let perguntasPorNivel = 0;
+
+// Sistema de níveis aleatórios
+const niveis = [
+    {
+        id: 1,
+        nome: "Setor Neo-Paulista",
+        corFundo: "#0a0a2a",
+        velocidade: 2,
+        corBorda: "#4a9fff",
+        intervaloPerguntas: 3
     },
-
-    { 
-        ponto: 220, 
-        pergunta: "O Metrô Quântico anuncia duas possibilidades para o próximo salto: a Linha Prisma tem 48% de chance de falhar no salto, enquanto a Linha Horizonte tem 35% de risco de atraso. Qual alternativa tem maior probabilidade de chegar no destino mais cedo?",
-        op1: "Linha Prisma — 48% de falha",
-        op2: "Linha Horizonte — 35% de atraso",
-        respostaCerta: 2
+    {
+        id: 2,
+        nome: "Avenida Paulista Digital",
+        corFundo: "#1a1a4a",
+        velocidade: 2.5,
+        corBorda: "#52ff8c",
+        intervaloPerguntas: 2.5
     },
-
-    { 
-        ponto: 320, 
-        pergunta: "Na região da Vila Madalena Holográfica, dois corredores antigravitacionais estão operando. O Corredor Leste tem 72% de chance de manter a velocidade máxima, enquanto o Corredor Oeste tem apenas 59%, mas com menor interferência magnética. Qual é estatisticamente o mais vantajoso?",
-        op1: "Corredor Leste — 72% velocidade máxima",
-        op2: "Corredor Oeste — 59% e menor interferência",
-        respostaCerta: 1
+    {
+        id: 3,
+        nome: "Vila Madalena Holográfica",
+        corFundo: "#2a1a4a",
+        velocidade: 3,
+        corBorda: "#ff8c52",
+        intervaloPerguntas: 2
     },
-
-    { 
-        ponto: 420, 
-        pergunta: "Drones de transporte disputam prioridade aérea. O Drone Helix-X possui 68% de chance de manter estabilidade, enquanto o Drone AeroFlux tem 74% de chance de evitar zonas turbulentas. Qual oferece maior probabilidade de completar o percurso sem atrasos?",
-        op1: "Helix-X — 68% estabilidade",
-        op2: "AeroFlux — 74% sem turbulência",
-        respostaCerta: 2
+    {
+        id: 4,
+        nome: "Centro Expandido",
+        corFundo: "#3a1a4a",
+        velocidade: 3.5,
+        corBorda: "#ff4a4a",
+        intervaloPerguntas: 1.5
     },
-
-    { 
-        ponto: 520, 
-        pergunta: "A Marginal Tech apresenta dois níveis de pista inteligente: a Pista Alfa tem 57% de chance de ativar aceleração assistida, enquanto a Pista Beta tem 61% de chance de reduzir o tráfego. Qual opção tende a resultar em deslocamento mais rápido?",
-        op1: "Pista Alfa — 57% aceleração",
-        op2: "Pista Beta — 61% redução de tráfego",
-        respostaCerta: 2
+    {
+        id: 5,
+        nome: "Metrô Quântico",
+        corFundo: "#4a1a4a",
+        velocidade: 4,
+        corBorda: "#8c52ff",
+        intervaloPerguntas: 1
     },
-
-    { 
-        ponto: 620, 
-        pergunta: "Portais de teletransporte abrem no Centro Expandido. O Portal Cobalto estabiliza 70% das vezes, enquanto o Portal Rubi abre com maior potência, porém apenas 52% das ativações são totalmente seguras. Qual portal é mais confiável para chegar mais rápido sem falhas?",
-        op1: "Cobalto — 70% estável",
-        op2: "Rubi — 52% seguro",
-        respostaCerta: 1
-    },
-
-    { 
-        ponto: 720, 
-        pergunta: "Dois hiperloops estão operando ao mesmo tempo. O Hyperloop Alpha tem 64% de chance de atingir velocidade máxima, e o Hyperloop Vortex tem 58% de chance de evitar paradas técnicas. Qual estatisticamente garante maior rapidez média?",
-        op1: "Alpha — 64% velocidade máxima",
-        op2: "Vortex — 58% sem paradas",
-        respostaCerta: 1
-    },
-
-    { 
-        ponto: 820, 
-        pergunta: "No Setor Mooca Sintética, dois túneis magnéticos estão abertos. O Túnel Orion tem 47% de chance de estar completamente livre, enquanto o Túnel Solaris tem 42%, porém com menor risco de colapso magnético. Qual tem a probabilidade superior de ser a rota mais eficiente?",
-        op1: "Túnel Orion — 47% livre",
-        op2: "Túnel Solaris — 42% mas mais estável",
-        respostaCerta: 1
-    },
-
-    { 
-        ponto: 920, 
-        pergunta: "Em meio à chuva ionizada, duas vias inteligentes ajustam suas condições. A Via Acqua tem 68% de chance de secagem automática eficaz; a Via Thunder possui 71% de chance de redirecionar descargas elétricas. Qual é mais segura e rápida sob probabilidade?",
-        op1: "Via Acqua — 68% secagem",
-        op2: "Via Thunder — 71% redirecionamento elétrico",
-        respostaCerta: 2
-    },
-
-    { 
-        ponto: 1020, 
-        pergunta: "Para atingir o destino final, você deve escolher entre dois saltos gravitacionais. O Salto Omega tem 59% de chance de estabilidade, enquanto o Salto Chronos tem 64% de chance de sincronizar corretamente com o fluxo temporal. Qual opção oferece estatisticamente a rota mais rápida?",
-        op1: "Salto Omega — 59% estável",
-        op2: "Salto Chronos — 64% sincronizado",
-        respostaCerta: 2
+    {
+        id: 6,
+        nome: "Hiperloop Paulistano",
+        corFundo: "#5a1a4a",
+        velocidade: 4.5,
+        corBorda: "#ffff52",
+        intervaloPerguntas: 0.8
     }
 ];
-    
 
-let intervalo = null;
-let perguntaMostrada = false;
-let perguntaAtual = 0;
-let posX = 0;
+// Banco de perguntas (mantido igual)
+const bancoPerguntas = {
+    facil: [
+        {
+            pergunta: "No Setor Neo-Paulista, um drone tem 85% de eficiência. Qual a probabilidade de falha?",
+            opcoes: ["10%", "15%", "20%", "25%"],
+            resposta: 1,
+            explicacao: "100% - 85% = 15% de chance de falha"
+        },
+        {
+            pergunta: "Se há 4 rotas igualmente prováveis, qual a chance de cada uma?",
+            opcoes: ["20%", "25%", "30%", "40%"],
+            resposta: 1,
+            explicacao: "1/4 = 25% para cada rota"
+        },
+        {
+            pergunta: "Um sensor tem 95% de precisão. Em 100 leituras, quantas devem ser corretas?",
+            opcoes: ["85", "90", "95", "99"],
+            resposta: 2,
+            explicacao: "95% de 100 = 95 leituras corretas"
+        }
+    ],
+    medio: [
+        {
+            pergunta: "Dois sistemas independentes têm 80% e 90% de eficácia. Qual a probabilidade de ambos funcionarem?",
+            opcoes: ["70%", "72%", "85%", "90%"],
+            resposta: 1,
+            explicacao: "0.8 × 0.9 = 0.72 = 72%"
+        },
+        {
+            pergunta: "Se um sistema falha 5% das vezes, qual a chance de sucesso em 3 tentativas consecutivas?",
+            opcoes: ["85.7%", "90%", "95%", "99%"],
+            resposta: 0,
+            explicacao: "0.95³ = 0.857 = 85.7%"
+        }
+    ],
+    dificil: [
+        {
+            pergunta: "Se P(chuva) = 30% e P(atraso|chuva) = 60%, P(atraso|sem chuva) = 20%, qual P(atraso)?",
+            opcoes: ["26%", "32%", "38%", "44%"],
+            resposta: 1,
+            explicacao: "0.3×0.6 + 0.7×0.2 = 0.32 = 32%"
+        },
+        {
+            pergunta: "Um sistema com 99.9% de confiabilidade em 10.000 operações terá quantas falhas esperadas?",
+            opcoes: ["1", "10", "100", "1000"],
+            resposta: 1,
+            explicacao: "0.1% de 10.000 = 10 falhas"
+        }
+    ]
+};
+
+// ---------- SISTEMA DE NÍVEL ALEATÓRIO ----------
+function selecionarNivelAleatorio() {
+    const pesos = [0.35, 0.25, 0.15, 0.12, 0.08, 0.05];
+    let random = Math.random();
+    let soma = 0;
+
+    for (let i = 0; i < pesos.length; i++) {
+        soma += pesos[i];
+        if (random <= soma) {
+            return niveis[i];
+        }
+    }
+    return niveis[0];
+}
+
+// ---------- GERAR PRÓXIMA PERGUNTA ----------
+function gerarProximaPergunta() {
+    let dificuldade;
+    const randomDiff = Math.random();
+
+    if (nivelAtual <= 2) {
+        dificuldade = randomDiff < 0.8 ? 'facil' : 'medio';
+    } else if (nivelAtual <= 4) {
+        dificuldade = randomDiff < 0.3 ? 'facil' : randomDiff < 0.8 ? 'medio' : 'dificil';
+    } else {
+        dificuldade = randomDiff < 0.2 ? 'medio' : 'dificil';
+    }
+
+    const perguntasDisponiveis = bancoPerguntas[dificuldade];
+    const perguntaAleatoria = perguntasDisponiveis[Math.floor(Math.random() * perguntasDisponiveis.length)];
+
+    return {
+        pergunta: perguntaAleatoria.pergunta,
+        op1: perguntaAleatoria.opcoes[0],
+        op2: perguntaAleatoria.opcoes[1],
+        op3: perguntaAleatoria.opcoes[2],
+        op4: perguntaAleatoria.opcoes[3],
+        respostaCerta: perguntaAleatoria.resposta + 1,
+        dificuldade: dificuldade,
+        pontos: dificuldade === 'facil' ? 10 : dificuldade === 'medio' ? 25 : 50,
+        nivel: nivelAtual,
+        explicacao: perguntaAleatoria.explicacao
+    };
+}
+
+let perguntaAtual = null;
 
 // ---------- BOTÃO INICIAR ----------
 startBtn.addEventListener("click", () => {
-    posX = 0;
-    perguntaAtual = 0;
-    perguntaMostrada = false;
-    questionBox.style.display = "none";
-    moverPersonagem();
+    if (!gameRunning) {
+        iniciarJogo();
+    }
 });
 
-// ---------- BOTÃO RESET ----------
-resetBtn.addEventListener("click", resetPlayer);
+// ---------- BOTÃO REINICIAR ----------
+resetBtn.addEventListener("click", resetarJogo);
+restartBtn.addEventListener("click", resetarJogo);
 
-// ---------- CARREGAR PERGUNTA ----------
-function carregarPergunta() {
-    const p = perguntas[perguntaAtual];
+// ---------- INICIAR JOGO ----------
+function iniciarJogo() {
+    gameRunning = true;
+    startBtn.disabled = true;
+    startBtn.textContent = "Correndo...";
 
-    document.getElementById("tituloPergunta").innerText = "Pergunta " + (perguntaAtual + 1);
-    document.getElementById("textoPergunta").innerText = p.pergunta;
+    const nivelInicial = selecionarNivelAleatorio();
+    nivelAtual = nivelInicial.id;
+    atualizarNivel(nivelInicial);
 
-    const btn1 = document.getElementById("btn1");
-    const btn2 = document.getElementById("btn2");
+    perguntaAtual = gerarProximaPergunta();
+    tempoUltimaPergunta = raceTime;
 
-    btn1.innerText = p.op1;
-    btn2.innerText = p.op2;
+    raceTime = 0;
+    timerInterval = setInterval(() => {
+        raceTime += 0.1;
+        timeValue.textContent = formatarTempo(raceTime);
 
-    btn1.onclick = () => responder(1);
-    btn2.onclick = () => responder(2);
+        const nivelConfig = niveis.find(n => n.id === nivelAtual);
+        const tempoDesdeUltimaPergunta = raceTime - tempoUltimaPergunta;
+
+        if (!perguntaAtiva && tempoDesdeUltimaPergunta >= nivelConfig.intervaloPerguntas) {
+            mostrarPergunta();
+        }
+
+        if (boostActive) {
+            boostTime -= 0.1;
+            if (boostTime <= 0) {
+                boostActive = false;
+                playerSpeed = nivelConfig.velocidade;
+                player.classList.remove('boost');
+            }
+        }
+
+        if (raceTime % 10 < 0.1 && Math.random() < 0.4) {
+            mudarNivelAleatorio();
+        }
+
+    }, 100);
+
+    moverPersonagem();
 }
 
-// ---------- MOVIMENTO ----------
+// ---------- MOVIMENTO DO PERSONAGEM CORRIGIDO ----------
 function moverPersonagem() {
     clearInterval(intervalo);
 
+    const gameAreaWidth = gameArea.offsetWidth;
+    const playerWidth = player.offsetWidth;
+    const maxPosX = gameAreaWidth - playerWidth;
+
+    let currentPos = parseInt(player.style.left) || 50;
+
     intervalo = setInterval(() => {
-        posX += 3;
-        player.style.left = posX + "px";
+        if (!perguntaAtiva && gameRunning) {
+            // Calcular nova posição
+            currentPos += playerSpeed;
 
-        // Quando chegar no ponto, mostrar pergunta
-        if (perguntaAtual < perguntas.length &&
-            posX >= perguntas[perguntaAtual].ponto &&
-            !perguntaMostrada) {
+            // Verificar se ultrapassou o limite direito
+            if (currentPos > maxPosX) {
+                currentPos = 50; // Reiniciar do lado esquerdo
+                // Efeito visual de teleporte
+                player.style.opacity = '0.5';
+                setTimeout(() => {
+                    player.style.opacity = '1';
+                }, 200);
+            }
 
-            perguntaMostrada = true;
-            clearInterval(intervalo);
-
-            carregarPergunta();
-            questionBox.style.display = "block";
+            // Aplicar a nova posição
+            player.style.left = currentPos + "px";
+            distanciaPercorrida += playerSpeed;
         }
-
     }, 50);
 }
 
-// ---------- RESET ----------
-function resetPlayer() {
-    clearInterval(intervalo);
-    posX = 0;
-    perguntaAtual = 0;
-    perguntaMostrada = false;
-
-    player.style.left = "0px";
-    questionBox.style.display = "none";
-}
-
-// ---------- RESPONDER ----------
-function responder(resposta) {
-    if (resposta === perguntas[perguntaAtual].respostaCerta) {
-
-        alert("Correto!");
-
-        perguntaMostrada = false;
-        perguntaAtual++;
-        questionBox.style.display = "none";
-
-        moverPersonagem();
-
-    } else {
-        alert("Errado!");
-        questionBox.style.display = "none";
+// ---------- MUDANÇA ALEATÓRIA DE NÍVEL ----------
+function mudarNivelAleatorio() {
+    const novoNivel = selecionarNivelAleatorio();
+    if (novoNivel.id !== nivelAtual) {
+        nivelAtual = novoNivel.id;
+        atualizarNivel(novoNivel);
+        mostrarMensagemNivel(novoNivel);
+        perguntaAtual = gerarProximaPergunta();
     }
 }
+
+// ---------- ATUALIZAR NÍVEL ----------
+function atualizarNivel(nivel) {
+    playerSpeed = nivel.velocidade;
+
+    cityBackground.style.transition = "background 0.5s ease";
+    cityBackground.style.background = `linear-gradient(to bottom, ${nivel.corFundo}, #1a1a4a)`;
+
+    // Atualizar indicador de nível
+    levelIndicator.textContent = nivel.id;
+    levelIndicator.style.color = nivel.corBorda;
+    levelIndicator.style.borderColor = nivel.corBorda;
+
+    // Atualizar display do nível atual
+    currentLevelDisplay.textContent = nivel.nome;
+    currentLevelDisplay.style.borderColor = nivel.corBorda;
+}
+
+// ---------- MOSTRAR MENSAGEM DE NÍVEL ----------
+function mostrarMensagemNivel(nivel) {
+    const mensagem = document.createElement('div');
+    mensagem.style.position = 'fixed';
+    mensagem.style.top = '20%';
+    mensagem.style.left = '50%';
+    mensagem.style.transform = 'translateX(-50%)';
+    mensagem.style.background = 'rgba(0,0,0,0.9)';
+    mensagem.style.color = 'white';
+    mensagem.style.padding = '10px 20px';
+    mensagem.style.borderRadius = '8px';
+    mensagem.style.fontSize = '16px';
+    mensagem.style.fontWeight = 'bold';
+    mensagem.style.zIndex = '1000';
+    mensagem.style.border = `2px solid ${nivel.corBorda}`;
+    mensagem.textContent = `🏙️ ${nivel.nome}`;
+
+    document.body.appendChild(mensagem);
+
+    setTimeout(() => {
+        mensagem.style.transition = 'opacity 0.5s';
+        mensagem.style.opacity = '0';
+        setTimeout(() => mensagem.remove(), 500);
+    }, 1000);
+}
+
+// ---------- MOSTRAR PERGUNTA ----------
+function mostrarPergunta() {
+    if (perguntaAtiva || !perguntaAtual) return;
+
+    perguntaAtiva = true;
+    clearInterval(intervalo);
+
+    const p = perguntaAtual;
+
+    questionNumber.textContent = questionsAnswered + 1;
+    questionText.textContent = p.pergunta;
+
+    option1.textContent = p.op1;
+    option2.textContent = p.op2;
+    option3.textContent = p.op3;
+    option4.textContent = p.op4;
+
+    difficultyBadge.textContent = `Nível ${p.nivel} - ${p.dificuldade === 'facil' ? 'Fácil' : p.dificuldade === 'medio' ? 'Médio' : 'Difícil'}`;
+    difficultyBadge.className = `difficulty-badge ${p.dificuldade}`;
+
+    selectedOption = null;
+    [option1, option2, option3, option4].forEach(opt => {
+        opt.classList.remove('selected');
+    });
+    submitBtn.disabled = true;
+
+    questionModal.classList.add('active');
+
+    [option1, option2, option3, option4].forEach((opt, index) => {
+        opt.onclick = () => selecionarOpcao(index + 1);
+    });
+
+    submitBtn.onclick = responder;
+}
+
+// ---------- SELECIONAR OPÇÃO ----------
+function selecionarOpcao(opcao) {
+    selectedOption = opcao;
+    [option1, option2, option3, option4].forEach(opt => {
+        opt.classList.remove('selected');
+    });
+    document.getElementById(`option${opcao}`).classList.add('selected');
+    submitBtn.disabled = false;
+}
+
+// ---------- ATIVAR BOOST ----------
+function ativarBoost() {
+    if (!boostActive) {
+        boostActive = true;
+        boostTime = 4;
+        playerSpeed *= 1.8;
+        player.classList.add('boost');
+
+        const boostEffect = document.createElement('div');
+        boostEffect.style.position = 'absolute';
+        boostEffect.style.top = '50%';
+        boostEffect.style.left = '50%';
+        boostEffect.style.transform = 'translate(-50%, -50%)';
+        boostEffect.style.width = '120px';
+        boostEffect.style.height = '120px';
+        boostEffect.style.background = 'radial-gradient(circle, rgba(255,74,74,0.3) 0%, rgba(255,74,74,0) 70%)';
+        boostEffect.style.borderRadius = '50%';
+        boostEffect.style.zIndex = '25';
+        boostEffect.style.animation = 'pulse 0.8s ease-out';
+        gameArea.appendChild(boostEffect);
+
+        setTimeout(() => {
+            boostEffect.remove();
+        }, 800);
+    }
+}
+
+// ---------- RESPONDER PERGUNTA ----------
+function responder() {
+    if (selectedOption === null) return;
+
+    const p = perguntaAtual;
+    const acertou = selectedOption === p.respostaCerta;
+
+    if (acertou) {
+        score += p.pontos;
+        scoreValue.textContent = score;
+        questionsAnswered++;
+        questionsValue.textContent = questionsAnswered;
+
+        if (p.dificuldade === 'dificil') {
+            ativarBoost();
+        }
+
+        questionModal.style.boxShadow = '0 0 40px rgba(40, 167, 69, 0.5)';
+        questionText.textContent += `\n\n✅ Correto! +${p.pontos} pontos\n${p.explicacao}`;
+
+    } else {
+        lives--;
+        livesValue.textContent = lives;
+
+        questionModal.style.boxShadow = '0 0 40px rgba(220, 53, 69, 0.5)';
+        questionText.textContent += `\n\n❌ Errado! -1 vida\n${p.explicacao}`;
+
+        if (lives <= 0) {
+            setTimeout(() => {
+                gameOver();
+            }, 2500);
+            return;
+        }
+    }
+
+    setTimeout(() => {
+        proximaPergunta();
+    }, 2500);
+}
+
+// ---------- PRÓXIMA PERGUNTA ----------
+function proximaPergunta() {
+    perguntasPorNivel++;
+
+    if (perguntasPorNivel >= 2 && Math.random() < 0.5) {
+        mudarNivelAleatorio();
+        perguntasPorNivel = 0;
+    }
+
+    perguntaAtual = gerarProximaPergunta();
+    tempoUltimaPergunta = raceTime;
+    perguntaAtiva = false;
+    questionModal.classList.remove('active');
+    moverPersonagem();
+}
+
+
+// enviar resultado para o banco de dados 
+function enviarResultadoAoServidor() {
+    const payload = {
+        score: score, // variável do seu jogo
+        questions: questionsAnswered,
+        time_seconds: Math.floor(raceTime),
+        level: currentLevelDisplay.textContent || nivelAtual,
+        distance: Math.floor(distanciaPercorrida)
+    };
+
+
+    fetch('/games', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+        },
+        body: JSON.stringify(payload)
+    })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                console.log('Resultado salvo:', data.game);
+            } else {
+                console.warn('Erro ao salvar resultado', data);
+            }
+        })
+        .catch(err => console.error('Erro de rede:', err));
+}
+
+
+// chame enviarResultadoAoServidor() dentro de gameOver() antes de mostrar a tela final
+
+// ---------- GAME OVER ----------
+function gameOver() {
+    gameRunning = false;
+    clearInterval(intervalo);
+    clearInterval(timerInterval);
+
+    enviarResultadoAoServidor(); // <<-- chama aqui
+
+    finalScore.textContent = score;
+    finalQuestions.textContent = questionsAnswered;
+    gameOverScreen.classList.add('active');
+    questionModal.classList.remove('active');
+}
+
+// ---------- RESETAR JOGO ----------
+function resetarJogo() {
+    clearInterval(intervalo);
+    clearInterval(timerInterval);
+
+    distanciaPercorrida = 0;
+    perguntaAtiva = false;
+    gameRunning = false;
+    selectedOption = null;
+    raceTime = 0;
+    score = 0;
+    lives = 3;
+    questionsAnswered = 0;
+    perguntasPorNivel = 0;
+    playerSpeed = 2;
+    boostActive = false;
+
+    player.style.left = "50px";
+    player.style.opacity = "1";
+    player.classList.remove('boost');
+
+    timeValue.textContent = "00:00";
+    scoreValue.textContent = "0";
+    livesValue.textContent = "3";
+    questionsValue.textContent = "0";
+    startBtn.disabled = false;
+    startBtn.textContent = "Iniciar Corrida";
+
+    questionModal.classList.remove('active');
+    gameOverScreen.classList.remove('active');
+}
+
+// ---------- FORMATAR TEMPO ----------
+function formatarTempo(segundos) {
+    const mins = Math.floor(segundos / 60);
+    const secs = Math.floor(segundos % 60);
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+// Inicializar
+window.addEventListener('load', () => {
+    player.style.left = "50px";
+});

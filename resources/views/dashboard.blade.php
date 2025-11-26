@@ -395,14 +395,6 @@
             line-height: 1.5;
         }
 
-        /* footer small */
-        footer {
-            margin-top: 40px;
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--muted);
-        }
-
         /* responsive adjustments */
         @media (max-width: 900px) {
             body {
@@ -473,10 +465,246 @@
             box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12);
             transform: translateX(2px);
         }
+
+        .footer-pixel {
+            background: #000;
+            /* FUNDO PRETO */
+            padding: 60px 90px;
+            text-align: center;
+            position: relative;
+            border-top: 3px solid #111;
+            overflow: hidden;
+        }
+
+        /* Borda neon animada */
+        .footer-pixel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #00eaff, #ff00ff, #ff6ec7);
+            background-size: 300%;
+            animation: neonMove 5s linear infinite;
+        }
+
+        @keyframes neonMove {
+            0% {
+                background-position: 0%;
+            }
+
+            100% {
+                background-position: 300%;
+            }
+        }
+
+        /* Logo no footer *
+
+        /* Divisor neon */
+        .divider {
+            width: 720px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff00ff, #00eaff, #ff6ec7);
+            margin: 25px auto;
+            border-radius: 10px;
+            filter: drop-shadow(0 0 10px #00eaff);
+        }
+
+        /* Navegação */
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 45px;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            font-family: "VT323";
+            font-size: 28px;
+            color: #fff;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        /* Hover individual por cor */
+        .hover-blue:hover {
+            color: #00eaff;
+            text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff, 0 0 30px #00eaff;
+        }
+
+        .hover-purple:hover {
+            color: #ff00ff;
+            text-shadow: 0 0 10px #b700ff, 0 0 20px #b700ff, 0 0 30px #b700ff;
+        }
+
+        .hover-pink:hover {
+            color: #ff6ec7;
+            text-shadow: 0 0 10px #ff6ec7, 0 0 20px #ff6ec7, 0 0 30px #ff6ec7;
+        }
+
+        /* Ícones estilo pixel redes sociais */
+        .pixel-icons {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .pixel-icons .icon-link i {
+            font-size: 30px;
+            color: #fff;
+            transition: 0.2s;
+            filter: drop-shadow(0 0 8px #00eaff);
+        }
+
+        .pixel-icons .icon-link:hover i {
+            color: #ff6ec7;
+            transform: scale(1.15);
+            filter: drop-shadow(0 0 12px #ff00ff);
+        }
+
+        /* Copy */
+        .copy {
+            margin-top: 40px;
+            font-size: 22px;
+            color: #bdbdbd;
+        }
+
+        /* Glow decorativo atrás */
+        .footer-glow {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            width: 350px;
+            height: 350px;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(255, 0, 255, 0.25), transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+
+            background: #0b0f19;
+gap: 25px;
+}
+.sidebar a {
+width: 45px;
+height: 45px;
+background: linear-gradient(135deg, #2cd4ff, #9b3dff);
+border-radius: 12px;
+display: flex;
+justify-content: center;
+align-items: center;
+color: #fff;
+text-decoration: none;
+font-size: 20px;
+}
+.hero {
+margin-left: 110px;
+padding: 120px 60px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.hero-text {
+max-width: 650px;
+}
+.hero-buttons .btn-primary {
+background: linear-gradient(90deg, #2cd4ff, #9b3dff);
+border: none;
+padding: 10px 25px;
+font-size: 18px;
+border-radius: 10px;
+}
+.hero-buttons .btn-outline-light {
+border-radius: 10px;
+padding: 10px 25px;
+font-size: 18px;
+}
+.card-custom {
+background: #0f1424;
+border-radius: 18px;
+padding: 25px;
+transition: 0.25s;
+}
+.card-custom:hover {
+transform: translateY(-5px);
+background: #131a2d;
+}
+.icon-box {
+width: 60px;
+height: 60px;
+border-radius: 15px;
+background: linear-gradient(135deg, #2cd4ff, #9b3dff);
+display: flex;
+justify-content: center;
+align-items: center;
+font-size: 26px;
+color: #fff;
+        }
+            
     </style>
 </head>
 
 <body>
+
+
+
+<div class="sidebar">
+<a href="#">🏠</a>
+<a href="#">🎮</a>
+<a href="#">🏆</a>
+<a href="#">👤</a>
+<a href="#">💬</a>
+</div>
+
+
+<section class="hero">
+<div class="hero-text">
+<h1 class="gradient-title display-4 fw-bold">Explore o Futuro da Tecnologia</h1>
+<p class="mt-3 lead">Bem-vindo ao seu novo mundo digital. Inovação, design moderno e tecnologia se encontram aqui.
+Descubra ferramentas avançadas que levam suas ideias para o próximo nível.</p>
+<div class="hero-buttons mt-4">
+<a class="btn btn-primary" href="#">Começar Agora</a>
+<a class="btn btn-outline-light ms-2" href="#">Saiba Mais</a>
+</div>
+</div>
+
+
+<div class="hero-image card-custom text-center" style="width: 380px; height: 300px; display: flex; align-items:center; justify-content:center;">
+<h3 class="gradient-title">Seu Projeto</h3>
+<p class="text-light">Uma visão moderna para sua ideia</p>
+</div>
+</section>
+
+
+<section class="mt-5" style="margin-left: 110px; padding: 20px 60px;">
+<h2 class="gradient-title fw-bold mb-4">Nossas Soluções</h2>
+
+
+<div class="row g-4">
+<div class="col-md-4">
+<div class="card-custom">
+<div class="icon-box mb-3">📘</div>
+<h4 class="fw-bold">Aprenda Jogando</h4>
+<p>Ensine e aprenda probabilidades e estratégia com diversão e simplicidade.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card-custom">
+<div class="icon-box mb-3">🌆</div>
+<h4 class="fw-bold">Cenário Futurista</h4>
+<p>Ambiente totalmente inspirado no futuro, moderno e imersivo.</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card-custom">
+<div class="icon-box mb-3">🛡️</div>
+<h4 class="fw-bold">Situações e Desafios</h4>
+<p>Teste suas habilidades analisando decisões e caminhos estratégicos.</p>
+</div>
+</div>
+</div>
+</section>
     <!-- Sidebar -->
     <nav class="menu-lateral collapsed-mobile" id="sidebar" aria-label="Barra lateral de navegação">
         <div class="brand" role="banner">
@@ -513,73 +741,43 @@
         </div>
     </nav>
 
-    <!-- Main (padded to allow room for sidebar) -->
-    <main class="main-content" id="main">
-        <div class="topbar">
-            <div style="display:flex;align-items:center;gap:12px;">
 
-                <div class="search" role="search" aria-label="Pesquisar">
-                    <i class="bi bi-search"></i>
-                    <input type="search" placeholder="Pesquisar recursos, tópicos..."
-                        style="background:transparent;border:none;outline:none;color:var(--muted)" />
-                </div>
-            </div>
+    <footer class="footer-pixel">
+
+        <div class="footer-glow"></div>
+
+        <!-- Logo no lugar do título -->
+        <div class="footer-logo">
+            <img src="logo.png" alt="PATHURE Logo">
         </div>
 
-        <section class="hero">
-            <div class="hero-content">
-                <h1 class="hero-title">Explore o Futuro da Tecnologia</h1>
-                <p class="hero-subtitle">
-                    Bem-vindo ao Nexus, onde inovação e tecnologia se encontram. Descubra soluções avançadas que
-                    transformam ideias em realidade e
-                    impulsionam o progresso para um amanhã melhor.
-                </p>
+        <div class="divider"></div>
 
-                <div class="hero-actions">
-                    <button class="btn-cta">Começar Agora</button>
-                    <button class="btn-outline">Saiba Mais</button>
-                </div>
-            </div>
+        <nav class="footer-nav">
+            <a href="dashboard" class="hover-blue">Home</a>
+            <a href="jogo" class="hover-blue">Jogo</a>
+            <a href="tabela" class="hover-purple">Colocação</a>
+            <a href="profile" class="hover-pink">Perfil</a>
+            <a href="#" class="hover-pink">Suporte</a>
+        </nav>
 
-            <div class="visual">
-                <div class="hologram" role="img" aria-label="Holograma de exemplo">
-                    <div class="hologram-inner">
-                        <div class="hologram-title">Pathure</div>
-                        <div class="hologram-sub">Sistema de inteligência artificial avançada</div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <div class="pixel-icons">
+            <a href="https://www.facebook.com" class="icon-link" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-facebook"></i>
+            </a>
+            <a href="https://www.twitter.com" class="icon-link" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-twitter"></i>
+            </a>
+            <a href="https://www.instagram.com" class="icon-link" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-instagram"></i>
+            </a>
+            <a href="https://www.discord.com" class="icon-link" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-discord"></i>
+            </a>
+        </div>
 
-        <section>
-            <h2 class="section-title">Nossas Soluções</h2>
-            <div class="grid" aria-live="polite">
-                <article class="card" role="article">
-                    <div class="icon"><i class="bi bi-robot-fill"></i></div>
-                    <h3>Inteligência Artificial</h3>
-                    <p>Sistemas de IA que aprendem e se adaptam para oferecer soluções personalizadas e eficientes.</p>
-                </article>
 
-                <article class="card" role="article">
-                    <div class="icon"><i class="bi bi-eyeglasses"></i></div>
-                    <h3>Realidade Aumentada</h3>
-                    <p>Experiências imersivas que combinam o mundo real com elementos digitais para revolucionar a
-                        interação.</p>
-                </article>
-
-                <article class="card" role="article">
-                    <div class="icon"><i class="bi bi-shield-lock-fill"></i></div>
-                    <h3>Blockchain</h3>
-                    <p>Tecnologia descentralizada que garante segurança, transparência e confiabilidade em todas as
-                        transações.</p>
-                </article>
-            </div>
-        </section>
-
-        <footer>
-            © <span id="year"></span> Pathure — Criado com carinho. &nbsp;•&nbsp; Projeto responsivo e acessível
-        </footer>
-    </main>
+    </footer>
 
     <!-- Bootstrap JS (optativo) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"

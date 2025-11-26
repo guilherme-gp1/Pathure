@@ -2,6 +2,10 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GameController;
+
+Route::post('/games', [GameController::class, 'store'])->name('games.store');
+Route::get('/tabela', [GameController::class, 'index'])->name('colocacao');
 
 Route::get('/', function () {
     return view('welcome');
@@ -10,15 +14,6 @@ Route::get('/', function () {
 Route::get('/jogo', function () {
     return view('game');
 })->name('game');
-
-Route::get('/teste', function () {
-    return view('temporaria');
-})->name('teste');
-
-Route::get('/colocacao', function () {
-    return view('tabela_colocacao');
-})->name('colocacao');
-
 
 Route::get('/dashboard', function () {
     return view('dashboard');
